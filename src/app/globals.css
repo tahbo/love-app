@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
+      radial-gradient(circle at 15% 80%, rgba(183, 110, 121, 0.09), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(212, 175, 55, 0.08), transparent 45%);
+    background-attachment: fixed;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.pod-wall-glow {
+  animation: pulse-glow 4.5s ease-in-out infinite;
+}
+
+@keyframes doors-open-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-105%);
+  }
+}
+
+@keyframes doors-open-right {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(105%);
+  }
+}
+
+.door-left-open {
+  animation: doors-open-left 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.door-right-open {
+  animation: doors-open-right 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
